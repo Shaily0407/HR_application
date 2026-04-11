@@ -1,0 +1,154 @@
+<!DOCTYPE HTML>
+<html lang='en'>
+<head>
+<title>HR Application</title>
+<script>
+function Employee(){
+this.employeeId="";
+this.name="";
+this.designationCode=0;
+this.designation="";
+this.dateOfBirth="";
+this.gender="";
+this.isIndian=true;
+this.basicSalary=0;
+this.panNumber="";
+this.aadharCardNumber="";
+}
+var selectedRow=null;
+var employees=[];
+var employee=new Employee();
+employee.employeeId="A1001";
+employee.name="Arnav Sharma";
+employee.designationCode=1;
+employee.designation="Cook";
+employee.dateOfBirth="10/12/1996";
+employee.gender="Male";
+employee.isIndian=true;
+employee.basicSalary="500000";
+employee.panNumber="AMWK11200";
+employee.aadharCardNumber="UIDCV223322";
+employees[0]=employee;
+
+ employee =new Employee();
+employee.employeeId="A1002";
+employee.name="Mahesh Gupta";
+employee.designationCode=2;
+employee.designation="Receptionist";
+employee.dateOfBirth="24/05/1999";
+employee.gender="Male";
+employee.isIndian=true;
+employee.basicSalary="450000";
+employee.panNumber="AMTT81200";
+employee.aadharCardNumber="UIHD9023322";
+employees[1]=employee;
+
+function selectEmployee(row,employeeId){
+if(row== selectedRow) return;
+if(selectedRow!=null){
+selectedRow.style.background="white";
+selectedRow.style.color="black";
+}
+row.style.background="#7C7B7B";
+row.style.color="white";
+selectedRow=row;
+var i;
+for(i=0;i<employees.length;i++){
+if(employees[i].employeeId==employeeId){
+break;
+}
+}
+var emp=employees[i];
+document.getElementById("detailPanel_employeeId").innerHTML=emp.employeeId;
+document.getElementById("detailPanel_name").innerHTML=emp.name;
+document.getElementById("detailPanel_designation").innerHTML=emp.designation;
+document.getElementById("detailPanel_dateOfBirth").innerHTML=emp.dateOfBirth;
+document.getElementById("detailPanel_gender").innerHTML=emp.gender;
+
+if(emp.isIndian){
+document.getElementById("detailPanel_isIndian").innerHTML="YES";
+}
+else{
+document.getElementById("detailPanel_isIndian").innerHTML="No";
+}
+document.getElementById("detailPanel_basicSalary").innerHTML=emp.basicSalary;
+document.getElementById("detailPanel_panNumber").innerHTML=emp.panNumber;
+document.getElementById("detailPanel_aadharCardNumber").innerHTML=emp.aadharCardNumber;
+
+}
+
+</script>
+</head>
+<body>
+<div style='margin:5px;width:90hw;height:auto;border:1px solid black'>
+<img src='/styleone/images/logo2.png' style='float:left'>
+<div style ='margin-top:9px;margin-bottom:9px;font-size:40pt'>HR Hub
+</div>
+</div>
+<div style='width:90hw;height:70vh;margin:5px;border:1px solid black'>
+<div style='height:50vh;margin:3px;float:left;padding:5px;border:1px solid black;overflow:scroll'>
+<a href='/styleone/designationView'>Designation</a><br>
+<b>Employees</b></a>
+</div>
+<div style='height:35vh;margin-left:115px;margin-right:5px;margin-bottom:5px;margin-top:5px;padding:5px;border:1px solid black;overflow:scroll'>
+<h4>Add New Designation</h4>
+<table border='1'>
+<thead>
+<tr>
+<th colspan='6' style='text-align:right;padding:2px;overflow:scroll'><a href='/styleone/getEmployeeAddForm'>Add Employee</a></th>
+</tr>
+</thead>
+<tr>
+<th style='width:100px;text-align:center'>S.no</th>
+<th style='width:100px;text-align:center'>Id.</th>
+<th style='width:100px;text-align:center'>Name</th>
+<th style='width:250px;text-align:center'>Designation</th>
+<th style='width:150px;text-align:center'>Edit</th>
+<th style='width:150px;text-align:center'>Delete</th>
+</tr>
+</thead>
+<tbody>
+<tr style='cursor:pointer' onclick='selectEmployee(this,"A1001")'>
+<td style='text-align:right'>1.</td>
+<td>A1001</td>
+<td>Arnav Sharma</td>
+<td>Cook</td>
+<td style='text-align:center'><a href='/styleone/editEmployee?employeeId=A1001'>Edit</a></td>
+<td style='text-align:center'><a href='/styleone/confirmDeleteEmployee?employeeId=A1001'>Delete</a></td>
+</tr>
+<tr style='cursor:pointer' onclick='selectEmployee(this,"A1002")'>
+<td style='text-align:right'>2.</td>
+<td>A1002</td>
+<td>Mahesh Gupta</td>
+<td>Receptionist</td>
+<td style='text-align:center'><a href='/styleone/editEmployee?employeeId=A1002'>Edit</a></td>
+<td style='text-align:center'><a href='/styleone/confirmDeleteEmployee?employeeId=A1002'>Delete</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+
+<div style='height:18vh;width:45hw;margin-left:5px;margin-right:5px;margin-bottom:5px;margin-top:5px;padding:5px;border:1px solid black;overflow:scroll'>Details</label>
+<table border='0' width="100%">
+<tr>
+<td>Employee ID:<span id='detailPanel_employeeId' style='margin-right:25px'></span></td>
+<td>Name:<span id='detailPanel_name' style='margin-right:25px'></span></td>
+<td>Designation:<span id='detailPanel_designation' style='margin-right:25px'></span></td>
+</tr>
+<tr>
+<td>Date of Birth:<span id='detailPanel_dateOfBirth' style='margin-right:25px'></span></td>
+<td>Gender:<span id='detailPanel_gender' style='margin-right:25px'></span></td>
+<td>Indian:<span id='detailPanel_isIndian' style='margin-right:25px'></span></td>
+</tr>
+<tr>
+<td>Basic Salary:<span id='detailPanel_basicSalary' style='margin-right:25px'></span></td>
+<td>Pan Number:<span id='detailPanel_panNumber' style='margin-right:25px'></span></td>
+<td>Aadhar number:<span id='detailPanel_aadharCardNumber' style='margin-right:25px'></span></td>
+</tr>
+</table>
+</div>
+<div style='width:90hw;height:auto;margin:18px;text-align:center;border:1px solid black'>&copy;HR Hub2024</div>
+</div>
+</body>
+</html>

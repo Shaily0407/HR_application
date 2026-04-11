@@ -1,0 +1,49 @@
+<!DOCTYPE HTML>
+<html lang='en'>
+<head>
+<title>HR Application</title>
+<script>
+function validateForm(frm){
+var title=frm.title.value.trim();
+var titleErrorSection=document.getElementById('titleErrorSection');
+if(title.length==0){
+titleErrorSection.innerHTML='required';
+frm.title.focus();
+return false;
+}
+return true;  
+}
+function cancelAddition(){
+document.getElementById('cancelAdditionForm').submit();
+}
+</script>
+</head>
+<body>
+<div style='width:90hw;height:auto;border:1px solid black'>
+<div style='margin:5px;width:90hw;height:auto;border:1px solid black'>
+<img src='/styleone/images/logo2.png' style='float:left'>
+<div style ='margin-top:9px;margin-bottom:9px;font-size:40pt'>HR Hub
+</div>
+</div>
+<div style='width:90hw;height:70vh;margin:5px;border:1px solid black'>
+<div style='height:50vh;margin:3px;float:left;padding:5px;border:1px solid black;overflow:scroll'>
+<b>Designation</b><br>
+<a href='/styleone/employeeView'>Employees</a><br>
+<a href='/styleone/index.html'>Home</a>
+</div>
+<div style='height:50vh;margin-left:115px;margin-right:5px;margin-bottom:5px;margin-top:5px;padding:5px;border:1px solid black;overflow:scroll'>
+<h3>Designation(add module)</h3>
+<form action='/styleone/addDesignation' onsubmit='return validateForm(this)'>Designation
+<input type='text' id='title' name='title' maxlength='35' size='36'><br>
+<span id='titleErrorSection' style='color:red'></span>
+<button type='submit'>Add</button>
+<button type='button' onclick='cancelAddition()'>Cancel</button>
+</form>
+</div>
+<div>
+<div style='width:90hw;height:auto;margin:18px;text-align:center;border:1px solid black'>&copy;HR Hub2024
+</div>
+</div>
+<form id='cancelAdditionForm' action='/styleone/designationView'></form>
+</body>
+</html>
